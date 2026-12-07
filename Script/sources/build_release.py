@@ -15,6 +15,7 @@ SOURCE = Path(__file__).resolve().parent
 PROJECT = SOURCE.parents[1]
 NAME = "LightCraft Importer"
 VERSION = re.search(r'^VERSION = "([^"]+)"', (SOURCE / "importer.py").read_text(), re.M)[1]
+CHANNEL = "stable"
 MINIMUM = "14.0"
 ARCHITECTURES = ("arm64", "x86_64")
 MODULES = ("runtime_cli.py", "importer.py", "importer_progress.py", "sd_import.py",
@@ -55,7 +56,7 @@ def project_metadata():
             if (url.scheme != "https" or not url.hostname or url.username or url.password
                     or (key == "projectURL" and url.hostname != "github.com")):
                 raise ValueError(f"Expected a valid HTTPS URL for {key}")
-    return {"version": VERSION, "build": VERSION, **values}
+    return {"version": VERSION, "build": VERSION, "channel": CHANNEL, **values}
 
 
 def bundle_metadata(runtime, resources):
@@ -144,7 +145,7 @@ def build_dmg(app, destination, identity):
         bundled_license = app / "Contents" / "Resources" / "Runtime" / "LICENSE"
         if bundled_license.is_file():
             shutil.copyfile(bundled_license, source / "LICENSE")
-        guide = (SOURCE / "QuickStart.txt").read_text(encoding="utf-8").replace("{version}", VERSION)
+        guide = (SOURCE / "QuickStart.txt").read_text(encoding="utf-8").replace("{version}", f"{VERSION} {CHANNEL}")
         metadata = project_metadata()
         for key in ("projectURL", "licenseURL"):
             if key in metadata:

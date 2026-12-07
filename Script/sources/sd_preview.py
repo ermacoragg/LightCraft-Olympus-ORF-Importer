@@ -50,7 +50,7 @@ def exif_capture_date(stream, size):
     return None
 
 
-def card_item(identifier, path, identity, jpeg=None):
+def capture_date(path, identity):
     try:
         with directory_fd(path.parent) as directory:
             fd = os.open(path.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory)
@@ -63,7 +63,15 @@ def card_item(identifier, path, identity, jpeg=None):
                     capture = None
     except OSError:
         capture = None
-    date = capture or datetime.fromtimestamp(identity[3] / 1_000_000_000)
+    return capture
+
+
+def photo_date(path, identity):
+    return capture_date(path, identity) or datetime.fromtimestamp(identity[3] / 1_000_000_000)
+
+
+def card_item(identifier, path, identity, jpeg=None):
+    date = photo_date(path, identity)
     return {"id": identifier, "path": str(path), "name": path.name,
             "date": date.strftime("%Y-%m-%d"), "time": date.strftime("%H:%M:%S"),
             "jpegPath": str(jpeg) if jpeg else None}

@@ -31,7 +31,7 @@ When you choose an import source or set up monitoring, the app checks these depe
 2. In LightCraft Importer, choose **SD card** or **Choose a folder**.
 3. Select the photos in the preview grid, click **Continue**, and choose how to handle duplicates. Choose **Import only new photos** for your first import.
 
-The importer reads the selected SD card or folder and preserves its originals. It archives verified working copies of the ORFs under `~/Pictures/LightCraft/IMPORTED` and stores the DNG files in the LightCraft library’s `Originals` folder. If you choose to replace a verified match, the importer saves the previous DNG in the library’s `Import Backups` folder.
+The importer reads the selected SD card or folder and preserves its originals. It archives verified working copies of the ORFs under `~/Pictures/LightCraft/IMPORTED` and stores the DNG files in the LightCraft library’s `Originals` folder. New SD card imports organize both the DNG files and the archived ORFs as `YYYY/YYYY-MM-DD` by capture date. If the photo has no EXIF capture date, the importer uses the file date shown in the preview. If you choose to replace a verified match, the importer saves the previous DNG in the library’s `Import Backups` folder.
 
 To monitor a folder and SD card mounts, choose **Set up and install** and specify the folder and SD card mount point. Use **Configure monitoring** to change these settings later. You can also import manually at any time.
 

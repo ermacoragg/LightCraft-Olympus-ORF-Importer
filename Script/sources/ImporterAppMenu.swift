@@ -3,6 +3,7 @@ import AppKit
 struct ImporterBuildInfo: Decodable {
     let version: String?
     let build: String?
+    let channel: String?
     let projectURL: String?
     let licenseName: String?
     let licenseURL: String?
@@ -15,7 +16,7 @@ struct ImporterBuildInfo: Decodable {
         }
         return Self(version: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String,
                     build: Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String,
-                    projectURL: nil, licenseName: nil, licenseURL: nil)
+                    channel: nil, projectURL: nil, licenseName: nil, licenseURL: nil)
     }()
 
     private func secureURL(_ value: String?) -> URL? {
@@ -91,8 +92,9 @@ final class ImporterAppMenu: NSObject {
         let alert = NSAlert()
         alert.icon = ImporterIcon.image()
         alert.messageText = appName
+        let version = [info.version ?? "—", info.channel].compactMap { $0 }.joined(separator: " ")
         var lines = [
-            L("Versione %@ · Build %@", info.version ?? "—", info.build ?? "—"),
+            L("Versione %@ · Build %@", version, info.build ?? "—"),
             L("Companion indipendente per LightCraft su macOS."),
         ]
         lines.append(info.licenseName.map { L("Licenza: %@", $0) } ?? L("Licenza del progetto da confermare."))

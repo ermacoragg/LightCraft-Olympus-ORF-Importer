@@ -19,7 +19,7 @@ import time
 from contextlib import contextmanager
 
 import importer as i
-from sd_preview import card_item
+from sd_preview import card_item, photo_date
 
 
 def is_card(info, has_dcim):
@@ -263,6 +263,7 @@ def process_card(volume, device, candidates, decision, *, detected=None, availab
     index = archive_index(library, candidates)
     library_state = None
     prepared = {}
+    layout = {}
     replacements = {}
     seen_raw = set()
     # Classify using the ORF contents before copying or invoking Adobe.
@@ -292,13 +293,16 @@ def process_card(volume, device, candidates, decision, *, detected=None, availab
             i.progress.activity("Sostituzione sospesa", relative, "Record ambiguo, eliminato o DNG assente")
             continue
         target = i.INPUT / relative
+        if kind == "sd":
+            date = photo_date(source, identity)
+            layout[target] = Path(date.strftime("%Y"), date.date().isoformat(), source.name)
         i.progress.phase("Copia verificata degli ORF selezionati…")
         copy_checked(source, target, identity, digest)
         prepared[target] = i.fingerprint(target)
         if known:
             replacements[target] = {"catalog_id": known[0][0]["catalog_id"],
                                     "destination": known[0][0]["destination"]}
-    entries = i.add_to_plan(prepared)
+    entries = i.add_to_plan(prepared, layout=layout)
     for entry in entries:
         replacement = replacements.get(Path(entry["source"]))
         if replacement:

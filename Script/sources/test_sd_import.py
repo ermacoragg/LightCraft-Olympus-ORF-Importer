@@ -1,4 +1,5 @@
 """SD selection policy and filesystem replacement tests on temporary data."""
+from datetime import datetime
 from pathlib import Path
 import tempfile
 import threading
@@ -121,6 +122,23 @@ class SDTests(unittest.TestCase):
         self.assertEqual(i.plan["sd"]["attention"], ["DCIM/P100.ORF"])
         self.assertEqual(i.plan["status"], "PARTIAL")
         pipeline.assert_not_called()
+
+    def test_sd_uses_capture_date_and_manual_folder_keeps_its_tree(self):
+        for kind, relative in (("sd", Path("2024/2024-12-06/P100.ORF")),
+                               ("folder", Path("DCIM/P100.ORF"))):
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory(dir=i.INPUT.parent) as inbox:
+                plan = {"files": [], "other_files": []}
+                with (patch.object(i, "INPUT", Path(inbox)),
+                      patch.object(i, "plan", plan),
+                      patch.object(sd, "photo_date", return_value=datetime(2024, 12, 6, 9, 15)),
+                      patch.object(i, "execute_pipeline", side_effect=self.mock_pipeline)):
+                    sd.process_card(self.card, self.card.stat().st_dev,
+                                    {self.raw: i.fingerprint(self.raw)}, "new",
+                                    kind=kind, available=lambda: True)
+                entry, = plan["files"]
+                self.assertEqual(Path(entry["source"]), Path(inbox) / "DCIM/P100.ORF")
+                self.assertEqual(Path(entry["relative"]), relative)
+                self.assertEqual(Path(entry["archive"]), i.ARCHIVE / relative)
 
     def replacement(self):
         source = i.INPUT / self.raw.name

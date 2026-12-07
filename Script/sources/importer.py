@@ -39,7 +39,7 @@ from concurrent.futures import (
 # ==========================================
 
 BASE = Path(os.environ.get("LIGHTCRAFT_PROJECT_ROOT", str(Path.home() / "Pictures/LightCraft")))
-VERSION = "5.6.0"
+VERSION = "0.5.6.1"
 
 INPUT = BASE / "ORF"
 OUTPUT = BASE / "DNG"
@@ -481,10 +481,10 @@ def settled_snapshot(arguments):
     return {}
 
 
-def add_to_plan(current):
+def add_to_plan(current, *, layout=None):
     entries = []
     for source, identity in current.items():
-        relative = source.relative_to(INPUT)
+        relative = (layout or {}).get(source, source.relative_to(INPUT))
         if source.suffix.lower() != ".orf":
             continue
         entry = {
