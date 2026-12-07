@@ -144,12 +144,12 @@ def build_dmg(app, destination, identity):
         bundled_license = app / "Contents" / "Resources" / "Runtime" / "LICENSE"
         if bundled_license.is_file():
             shutil.copyfile(bundled_license, source / "LICENSE")
-        guide = (SOURCE / "Avvio.txt").read_text(encoding="utf-8").replace("{version}", VERSION)
+        guide = (SOURCE / "QuickStart.txt").read_text(encoding="utf-8").replace("{version}", VERSION)
         metadata = project_metadata()
         for key in ("projectURL", "licenseURL"):
             if key in metadata:
                 guide += "\n" + metadata[key] + "\n"
-        (source / "Leggimi.txt").write_text(guide, encoding="utf-8")
+        (source / "Quick Start.txt").write_text(guide, encoding="utf-8")
         command("/usr/bin/hdiutil", "create", "-volname", NAME, "-srcfolder", str(source),
                 "-format", "UDZO", str(destination))
         if identity != "-":

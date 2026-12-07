@@ -1,59 +1,55 @@
 # LightCraft Importer
 
-LightCraft Importer è un’app indipendente per macOS. Seleziona gli ORF di una scheda SD o di una cartella, li converte in DNG lossless con Adobe DNG Converter e li importa nella libreria LightCraft. Il flusso è stato provato con OM System OM-1.
+LightCraft Importer is an independent macOS companion for LightCraft. It lets you select Olympus and OM System ORF photos from an SD card or folder, converts them to lossless DNG using Adobe DNG Converter, and imports them into a LightCraft library. The workflow was tested with an OM System OM-1.
 
-## Installazione
+## Requirements
 
-Servono macOS 14 o successivo e tre dipendenze installate separatamente. La build include eseguibili Apple Silicon e Intel.
+The universal build supports Apple silicon and Intel Macs running macOS 14 or later.
 
-| Dipendenza | A cosa serve |
+| Dependency | Use |
 | --- | --- |
-| Adobe DNG Converter | Converte gli ORF in DNG lossless. Installalo in `/Applications`. |
-| LightCraft | Riceve i DNG nella libreria locale tramite Control Mode. Installalo in `/Applications`. La versione di riferimento è 0.22.0. |
-| Python 3.10 o successivo | Esegue la pipeline usando la libreria standard. L’app riconosce le installazioni da python.org e Homebrew nei loro percorsi standard. |
+| Adobe DNG Converter | Converts ORF files to lossless DNG. Install it in `/Applications`. |
+| LightCraft | Imports the DNG files into the local library through Control Mode. Install it in `/Applications`. The reference version is 0.22.0. |
+| Python 3.10 or later | Runs the import pipeline using the standard library. The app detects python.org and Homebrew installations in their standard locations. |
 
-Il primo avvio mostra lo stato dei tre componenti. Se ne manca uno, l’app offre il link ufficiale e consente di ripetere la verifica prima di proseguire. Lightroom, Photoshop, pacchetti pip e strumenti di sviluppo sono superflui per usare il DMG. Xcode Command Line Tools servono per compilare.
+When you choose an import source or set up monitoring, the app checks these dependencies. If any are missing, it offers the official download links and lets you check again. The DMG requires only the three dependencies above. Building from source also requires the Xcode Command Line Tools.
 
-1. Apri LightCraft e seleziona la libreria di destinazione.
-2. Apri il DMG, trascina LightCraft Importer in Applicazioni e avvialo da lì.
-3. Scegli la lingua. Puoi usare subito l’importazione manuale oppure selezionare **Configura e installa** per attivare il monitor di una cartella e delle schede SD.
-4. Scegli **Scheda SD** o **Scegli una cartella**, seleziona le foto e premi **Continua**. Per la prima prova usa **Importa solo i nuovi**.
+[LightCraft](https://github.com/storytold/lightcraft) · [Adobe DNG Converter](https://helpx.adobe.com/camera-raw/desktop/dng-and-file-formats/adobe-dng-converter.html) · [Python for macOS](https://www.python.org/downloads/macos/)
 
-La scheda e la cartella selezionata vengono lette senza spostarne gli originali. Le copie di lavoro verificate degli ORF finiscono in `~/Pictures/LightCraft/IMPORTED`, mentre i DNG sono nella cartella `Originals` della libreria. L’opzione di sostituzione aggiorna il DNG di una corrispondenza verificata e conserva il DNG precedente in `Import Backups` nella libreria.
+## Installation and first launch
 
-Per cambiare cartella o scheda seleziona **Configura il watcher**. La lingua si può scegliere al primo avvio oppure dal menu **LightCraft Importer → Lingua**. Il menu contiene anche **Informazioni**, con versione, licenza e repository, ed **Esci** (⌘Q). I log sono in `~/Pictures/LightCraft/Logs`. Nel DMG trovi anche la guida in italiano, inglese, francese e tedesco.
+1. Download the DMG from the [release page](https://github.com/ermacoragg/LightCraft-Olympus-ORF-Importer/releases/latest) and compare its SHA-256 hash with `SHA256SUMS.txt`.
+2. Open the DMG, drag LightCraft Importer into **Applications**, and try opening it from there.
+3. The app is ad hoc signed and has no Apple notarization. If macOS blocks the first launch, go to **System Settings → Privacy & Security**, find the LightCraft Importer notice under **Security**, click **Open Anyway**, and confirm.
+4. Choose English, Italian, French, or German in the first-launch language dialog.
 
-[LightCraft](https://github.com/storytold/lightcraft) · [Adobe DNG Converter](https://helpx.adobe.com/camera-raw/desktop/dng-and-file-formats/adobe-dng-converter.html) · [Python per macOS](https://www.python.org/downloads/macos/)
+[Apple Support](https://support.apple.com/en-us/102445)
 
-### Primo avvio e Gatekeeper
+## Import photos
 
-Il [DMG della release 5.6.0](https://github.com/ermacoragg/LightCraft-Olympus-ORF-Importer/releases/tag/v5.6.0) ha una firma ad hoc, senza notarizzazione Apple. Scaricalo dalla pagina ufficiale della release e confronta lo SHA-256 con quello pubblicato.
+1. Open LightCraft and select the destination library.
+2. In LightCraft Importer, choose **SD card** or **Choose a folder**.
+3. Select the photos in the preview grid, click **Continue**, and choose how to handle duplicates. Choose **Import only new photos** for your first import.
 
-1. Trascina l’app in **Applicazioni** e prova ad aprirla da lì.
-2. Se macOS blocca l’avvio, apri **Impostazioni di Sistema → Privacy e sicurezza**. Nella sezione **Sicurezza**, fai clic su **Apri comunque** accanto all’avviso per LightCraft Importer.
-3. Conferma l’apertura. macOS salva l’eccezione per questa app.
+The importer reads the selected SD card or folder and preserves its originals. It archives verified working copies of the ORFs under `~/Pictures/LightCraft/IMPORTED` and stores the DNG files in the LightCraft library’s `Originals` folder. If you choose to replace a verified match, the importer saves the previous DNG in the library’s `Import Backups` folder.
 
-[Guida Apple](https://support.apple.com/it-it/102445)
+To monitor a folder and SD card mounts, choose **Set up and install** and specify the folder and SD card mount point. Use **Configure monitoring** to change these settings later. You can also import manually at any time.
 
-## Licenza
+The **LightCraft Importer** menu includes **About LightCraft Importer**, with links to the license and repository, **Language**, and **Quit LightCraft Importer** (⌘Q). Logs are in `~/Pictures/LightCraft/Logs`.
 
-La [licenza di LightCraft Importer](LICENSE) consente l’uso anche per attività professionali e la redistribuzione gratuita alle condizioni indicate. Vieta la vendita del software e delle versioni derivate. LightCraft e Adobe DNG Converter restano soggetti alle rispettive condizioni.
+## License
 
-## Build e test
+The LightCraft Importer license permits use in professional work and free redistribution under its terms. It prohibits selling the software and derivative versions. LightCraft and Adobe DNG Converter are subject to their own terms. [License](LICENSE)
 
-Su macOS con gli strumenti a riga di comando di Xcode e Python 3.10 o successivo, dalla radice del progetto esegui:
+## Build and test
+
+With macOS, the Xcode Command Line Tools, and Python 3.10 or later, run these commands from the repository root.
 
 ```sh
 python3 -m unittest discover -s Script/sources -p 'test_*.py'
 python3 Script/sources/build_release.py
 ```
 
-Il risultato è in `Distribuzione/`. La build predefinita usa la firma ad hoc, come la release GitHub.
+The build writes the app and DMG to `Distribuzione/` and uses ad hoc signing by default.
 
-L’icona del bundle è `Script/sources/LightCraft.icns`. Per aggiornarla, compila `IconBuild.swift` insieme a `ImporterIcon.swift`, esegui il programma su una cartella vuota con estensione `.iconset` e converti la cartella con `iconutil -c icns`.
-
-## English
-
-LightCraft Importer is an independent macOS companion for LightCraft. It converts selected Olympus and OM System ORF files to lossless DNG using Adobe DNG Converter and imports them into the LightCraft library. The workflow was tested with an OM System OM-1. Install Python 3.10 or later, LightCraft and Adobe DNG Converter first. See the quick-start guide in Italian, English, French and German inside the DMG for setup and import steps.
-
-If macOS blocks the first launch, go to **System Settings → Privacy & Security → Open Anyway** and confirm. First try opening the copy in **Applications** so macOS shows the option. [Apple Support](https://support.apple.com/en-us/102445)
+The app icon is `Script/sources/LightCraft.icns`. To regenerate it, compile `IconBuild.swift` with `ImporterIcon.swift`, run the program with an empty `.iconset` folder as its output, and convert the folder with `iconutil -c icns`.

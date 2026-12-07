@@ -1,0 +1,23 @@
+LightCraft Importer {version}
+
+Requires macOS 14 or later, Python 3.10 or later, LightCraft, and Adobe DNG
+Converter. Install LightCraft and Adobe DNG Converter in Applications.
+
+Copy LightCraft Importer to Applications and try opening it. The app is ad hoc
+signed and has no Apple notarization. If macOS blocks the first launch, go to
+System Settings → Privacy & Security → Security, click Open Anyway, and confirm.
+
+Choose English, Italian, French, or German at first launch. You can change the
+language later from LightCraft Importer → Language. When you select an import
+source or set up monitoring, the app checks the requirements and offers official
+download links for any missing dependencies.
+
+To monitor a folder and SD card mounts, choose Set up and install and specify
+both paths. You can also import manually. Choose SD card or Choose a folder,
+select photos in the preview grid, click Continue, and choose how to handle
+duplicates. Your originals stay in the source folder or on the card.
+
+The app menu includes About LightCraft Importer, Language, and Quit LightCraft
+Importer (⌘Q).
+
+https://support.apple.com/en-us/102445
